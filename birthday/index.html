@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nandu ✨ — The Royal Birthday Edition</title>
+  <meta name="description" content="A couture birthday surprise crafted for Nandu — featuring a royal velvet curtain reveal, interactive gift boxes, curated memories, trilingual Shayari, and a dreamy piano melody." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Devanagari:wght@400;500;600&family=Noto+Serif+Gujarati:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="celebrationCanvas" aria-hidden="true"></canvas>
+
+  <!-- ROYAL SPLIT-VELVET OPENING CURTAIN -->
+  <div id="openingCurtain" class="opening-curtain" role="dialog" aria-label="Royal Birthday Invitation for Nandu">
+    <div class="curtain-half curtain-left"></div>
+    <div class="curtain-half curtain-right"></div>
+    <div class="curtain-aurora"></div>
+
+    <div class="curtain-card" id="curtainCard">
+      <span class="filigree tl">✦</span>
+      <span class="filigree tr">✦</span>
+      <span class="filigree bl">✦</span>
+      <span class="filigree br">✦</span>
+
+      <div class="royal-monogram"><span>N</span></div>
+      <p class="curtain-kicker">Private Royal Edition • Exclusively For</p>
+      <h1 class="curtain-title"><span>Nandu</span></h1>
+      <p class="curtain-subtitle">
+        Touch the golden seal to part the velvet curtains and unwrap a universe made only for you.
+      </p>
+
+      <button id="openSurpriseBtn" class="wax-seal-btn" aria-label="Unveil Nandu's Birthday Surprise">
+        <span class="seal-ring"></span>
+        <span class="seal-ring-outer"></span>
+        <span class="seal-core">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M12 21s-7-4.35-9.5-8.5C.5 9.2 2.4 5 6.3 5c2.1 0 3.9 1.1 4.9 2.7C12.2 6.1 14 5 16.1 5 20 5 21.9 9.2 19.9 12.5 17.4 16.65 12 21 12 21z"/>
+          </svg>
+          <span>Unveil</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- FLOATING GLASS NAVIGATION -->
+  <header class="top-nav" id="topNav">
+    <a href="#hero" class="nav-brand">
+      <span class="brand-crest">N</span>
+      <span>Nandu • Royal Edition</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#gifts">Gifts</a>
+      <a href="#gallery">Memories</a>
+      <a href="#shayari">Shayari</a>
+      <a href="#cake">Wish</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="soundToggleBtn" class="icon-btn" title="Toggle Birthday Song" aria-label="Toggle Birthday Song">
+        <svg id="soundIconOn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" class="hidden">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg id="soundIconOff" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+      <button id="themeToggleBtn" class="icon-btn" title="Switch Theme" aria-label="Switch Theme">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+      <button id="customizeToggleBtn" class="pill-btn" title="Personalize Note">
+        <span>Personalize</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- COUTURE HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow-badge">
+            <span class="sparkle">✦</span>
+            <span>Happy Birthday • My Queen</span>
+          </div>
+          <h1 class="hero-title">
+            Forever Radiant,
+            <span class="hero-name">Nandu</span>
+          </h1>
+          <p class="hero-lead">
+            Every glance, every twirl, every smile of yours turns ordinary moments into pure gold. Today we celebrate the brightest star in my universe.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#gifts" class="btn-primary">
+              <span>🎁 Unwrap Your Gifts</span>
+            </a>
+            <button id="heroCelebrationBtn" class="btn-secondary">
+              <span>🎆 Launch Fireworks</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gilded Couture 3-Photo Triptych -->
+        <div class="hero-triptych reveal">
+          <div class="triptych-halo"></div>
+
+          <div class="satellite-card sat-1 tilt-card" data-gallery-idx="5">
+            <img src="photos/nandu-heart.jpg" alt="Nandu wink and finger heart" />
+            <span class="sat-tag">Pure Magic ♥</span>
+          </div>
+
+          <div class="portrait-arch tilt-card" id="heroDropZone">
+            <div class="arch-gold-rim"></div>
+            <img id="heroPortraitImg" src="photos/nandu-portrait.jpg" alt="Nandu Portrait" class="portrait-img" />
+          </div>
+
+          <div class="satellite-card sat-2 tilt-card" data-gallery-idx="0">
+            <img src="photos/couple-1.jpg" alt="Us together" />
+            <span class="sat-tag">Us ✨</span>
+          </div>
+
+          <div class="floating-caption">
+            <span>✦</span>
+            <span id="portraitCaptionText">The Queen of Hearts — Nandu</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LUXURY GOLD MARQUEE RIBBON -->
+    <div class="luxury-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>✦ HAPPY BIRTHDAY NANDU ✦</span>
+        <span>ચાંદની પણ શરમાઈ જાય એવું તારું નૂર છે</span>
+        <span>✦ QUEEN OF HEARTS ✦</span>
+        <span>नंदू, तेरा होना ही किसी तोहफ़े से कम नहीं</span>
+        <span>✦ FOREVER CHERISHED ✦</span>
+        <span>HAPPY BIRTHDAY NANDU ✦</span>
+        <span>ચાંદની પણ શરમાઈ જાય એવું તારું નૂર છે</span>
+        <span>✦ QUEEN OF HEARTS ✦</span>
+        <span>नंदू, तेरा होना ही किसी तोहफ़े से कम नहीं</span>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE 3D RIBBON GIFT BOXES -->
+    <section id="gifts" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Tap To Unwrap</span>
+          <h2 class="section-title">Six Royal Gifts For You</h2>
+          <p class="section-desc">
+            Each velvet box holds a special promise &amp; surprise. Unwrap all 6 to unlock a secret finale!
+            (<strong id="giftCounter">0 / 6</strong> unwrapped)
+          </p>
+        </div>
+
+        <div id="giftsGrid" class="gifts-grid reveal"></div>
+
+        <!-- 7th Secret Grand Finale Banner (Unlocks when all 6 are opened) -->
+        <div id="secretFinaleCard" class="secret-finale-card hidden">
+          <div class="finale-glow"></div>
+          <span class="section-kicker">👑 Grand Finale Unlocked</span>
+          <h3>All 6 Gifts Are Yours, Nandu — Plus One Secret Promise</h3>
+          <p>No matter how many birthdays come and go, my favorite place in the whole world will always be right beside your smile.</p>
+          <button id="finaleFireworksBtn" class="btn-primary">🎆 Celebrate With Grand Fireworks</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLEEK CINEMA PHOTO DECK -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Precious Frames</span>
+          <h2 class="section-title">Our Favorite Moments</h2>
+          <p class="section-desc">Tap any thumbnail, use arrows, or start the romantic slideshow.</p>
+        </div>
+
+        <div class="photo-deck-wrap reveal">
+          <div class="deck-controls-bar">
+            <button id="slideshowToggleBtn" class="pill-btn">
+              <span id="slideshowIcon">▶</span>
+              <span id="slideshowText">Auto-Slideshow</span>
+            </button>
+          </div>
+
+          <div class="photo-stage-card">
+            <button id="deckPrevBtn" class="deck-arrow prev" aria-label="Previous Photo">&#10094;</button>
+            <div class="deck-frame" id="deckMainFrame">
+              <span class="corner-bracket tl"></span>
+              <span class="corner-bracket tr"></span>
+              <span class="corner-bracket bl"></span>
+              <span class="corner-bracket br"></span>
+              <img id="deckMainImg" src="photos/couple-1.jpg" alt="Nandu Memory" />
+              <div class="deck-caption-bar">
+                <span id="deckTag" class="deck-tag">Together Always</span>
+                <p id="deckCaption" class="deck-caption">સાથ તારો હોય તો દરેક સાંજ ઉત્સવ છે ✨</p>
+              </div>
+            </div>
+            <button id="deckNextBtn" class="deck-arrow next" aria-label="Next Photo">&#10095;</button>
+          </div>
+
+          <div class="thumb-strip" id="thumbStrip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPACT ILLUMINATED SHAYARI DECK -->
+    <section id="shayari" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">Poetry In Three Languages</span>
+          <h2 class="section-title">The Royal Shayari Vault</h2>
+        </div>
+
+        <div class="shayari-controls-center reveal">
+          <div class="filter-pills" role="tablist" aria-label="Filter Shayari by language">
+            <button class="filter-pill active" data-lang="gujarati" role="tab" aria-selected="true">ગુજરાતી (Gujarati)</button>
+            <button class="filter-pill" data-lang="hindi" role="tab" aria-selected="false">हिन्दी (Hindi)</button>
+            <button class="filter-pill" data-lang="english" role="tab" aria-selected="false">English</button>
+          </div>
+        </div>
+
+        <div class="spotlight-shayari reveal">
+          <span class="filigree tl">✦</span>
+          <span class="filigree tr">✦</span>
+          <span class="filigree bl">✦</span>
+          <span class="filigree br">✦</span>
+
+          <div class="spotlight-top">
+            <span id="shayariLangBadge" class="lang-badge">ગુજરાતી • Gujarati</span>
+            <span id="shayariIndexBadge" class="index-badge">1 / 3</span>
+          </div>
+          <p id="spotlightText" class="spotlight-text"></p>
+          <p id="spotlightTranslit" class="spotlight-translit"></p>
+          <div class="spotlight-actions">
+            <button id="prevShayariBtn" class="btn-secondary">← Prev</button>
+            <button id="copyShayariBtn" class="btn-secondary">Copy</button>
+            <button id="nextShayariBtn" class="btn-primary">Next Verse →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CAKE & ROYAL LETTER -->
+    <section id="cake" class="section">
+      <div class="container cake-letter-split">
+        <div class="cake-stage reveal">
+          <span class="section-kicker">Make A Wish</span>
+          <h2 class="section-title">Blow Out The Candles</h2>
+
+          <div class="cake-wrapper" id="cakeWrapper">
+            <div class="candles-row">
+              <button class="candle" aria-label="Candle 1"><span class="flame"></span><span class="wick"></span><span class="wax"></span></button>
+              <button class="candle" aria-label="Candle 2"><span class="flame"></span><span class="wick"></span><span class="wax"></span></button>
+              <button class="candle" aria-label="Candle 3"><span class="flame"></span><span class="wick"></span><span class="wax"></span></button>
+              <button class="candle" aria-label="Candle 4"><span class="flame"></span><span class="wick"></span><span class="wax"></span></button>
+              <button class="candle" aria-label="Candle 5"><span class="flame"></span><span class="wick"></span><span class="wax"></span></button>
+            </div>
+            <div class="cake-tier tier-top"></div>
+            <div class="cake-tier tier-mid"><span class="cake-badge">Nandu</span></div>
+            <div class="cake-tier tier-base"></div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <div class="cake-actions">
+            <button id="blowCandlesBtn" class="btn-primary">🌬️ Blow Candles &amp; Wish</button>
+            <button id="relightCandlesBtn" class="btn-secondary hidden">🕯️ Relight</button>
+          </div>
+
+          <div id="wishRevealCard" class="wish-reveal-card hidden">
+            <h3>✨ Happy Birthday, Nandu! ✨</h3>
+            <p>May every wish in your heart come true effortlessly.</p>
+          </div>
+        </div>
+
+        <div class="letter-envelope reveal" id="letter">
+          <div class="letter-wax-badge">N</div>
+          <span class="section-kicker">Sealed With Love</span>
+          <h2 class="letter-heading">My Dearest <span class="accent-italic">Nandu</span>,</h2>
+          <div class="letter-body" id="letterBody"></div>
+          <div class="letter-signoff">
+            <span>Forever yours,</span>
+            <strong id="senderNameDisplay">Someone Who Adores You ✨</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Crafted with ✨ &amp; endless affection for <strong>Nandu's Birthday</strong></p>
+  </footer>
+
+  <!-- FLOATING DREAMY SONG PLAYER PILL -->
+  <button id="musicFloatingPill" class="music-pill" title="Toggle Birthday Song">
+    <span class="eq-bars"><span></span><span></span><span></span><span></span></span>
+    <span id="musicPillText">Play Birthday Song ♪</span>
+  </button>
+
+  <!-- GIFT SURPRISE MODAL -->
+  <div id="giftModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Birthday Gift Reveal">
+    <div class="modal-backdrop" id="giftBackdrop"></div>
+    <div class="modal-card gift-reveal-modal">
+      <button id="closeGiftModalBtn" class="modal-close" aria-label="Close Gift">&times;</button>
+      <div id="giftModalEmoji" class="gift-modal-emoji">🎁</div>
+      <span class="section-kicker">Surprise Unlocked</span>
+      <h3 id="giftModalTitle" class="gift-modal-title"></h3>
+      <p id="giftModalDesc" class="gift-modal-desc"></p>
+      <div class="gift-modal-quote" id="giftModalQuote"></div>
+      <button id="giftModalOkBtn" class="btn-primary">Claim This Gift 💖</button>
+    </div>
+  </div>
+
+  <!-- CINEMA LIGHTBOX MODAL -->
+  <div id="lightboxModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Photo Preview">
+    <div class="modal-backdrop" id="lightboxBackdrop"></div>
+    <div class="modal-card">
+      <button id="closeLightboxBtn" class="modal-close" aria-label="Close">&times;</button>
+      <img id="lightboxImg" src="" alt="Nandu Memory" />
+      <p id="lightboxCaptionText" class="lightbox-caption-text"></p>
+    </div>
+  </div>
+
+  <!-- PERSONALIZE DRAWER -->
+  <aside id="customizeDrawer" class="drawer hidden" aria-label="Personalize">
+    <div class="drawer-header">
+      <h3>Personalize</h3>
+      <button id="closeDrawerBtn" class="modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="field-group">
+        <label for="senderNameInput">Your Name</label>
+        <input type="text" id="senderNameInput" />
+      </div>
+      <div class="field-group">
+        <label for="portraitCaptionInput">Portrait Caption</label>
+        <input type="text" id="portraitCaptionInput" />
+      </div>
+      <div class="field-group">
+        <label for="letterTextInput">Love Letter</label>
+        <textarea id="letterTextInput" rows="5"></textarea>
+      </div>
+      <div class="drawer-actions">
+        <button id="saveCustomBtn" class="btn-primary">Save</button>
+        <button id="resetCustomBtn" class="btn-secondary">Reset</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
